@@ -694,6 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Reset to normal meal mode (No selected)
             document.querySelectorAll('.diet-option').forEach(b => b.classList.remove('active'));
             document.querySelector('.diet-option[data-value="no"]').classList.add('active');
+            document.getElementById('diet-group').style.display = 'block';
             mealTypeGroup.style.display = 'block';
             ingredientsGroup.style.display = 'block';
 
@@ -877,32 +878,18 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     }
 
-    function createManageRecipeCard(recipe) {
-        const card = document.createElement('div');
-        card.className = 'recipe-card';
-
-        card.innerHTML = `
-            <div class="recipe-header" style="display: flex; justify-content: space-between; align-items: start;">
-                <h3>${recipe.title}</h3>
-                <div style="display: flex; gap: 8px;">
-                    <button class="btn-secondary edit-recipe-btn" data-id="${recipe.id}" style="padding: 8px 12px;">✏️ Edit</button>
-                    <button class="delete-btn" data-id="${recipe.id}" title="Delete">✕</button>
-                </div>
-            </div>
-            <p class="desc">${recipe.desc || 'No description'}</p>
-        `;
-
-        card.querySelector('.edit-recipe-btn').onclick = () => editRecipe(recipe);
-        card.querySelector('.delete-btn').onclick = () => deleteRecipe(recipe.id, recipe.isDietFriendly);
-        return card;
-    }
-
     function editMeal(meal) {
+        // Imported recipes have no meal type; only their name and description can be edited
+        const isRecipe = !meal.type;
+
         // Populate add modal with existing data
         const modal = document.getElementById('add-modal');
-        document.getElementById('add-modal-title').textContent = 'Edit Meal';
-        document.getElementById('add-name').value = unsanitize(meal.title.replace(' 🥗', ''));
+        document.getElementById('add-modal-title').textContent = isRecipe ? 'Edit Recipe' : 'Edit Meal';
+        document.getElementById('add-name').value = unsanitize(isRecipe ? meal.title : meal.title.replace(' 🥗', ''));
         document.getElementById('add-desc').value = unsanitize(meal.desc);
+        ['diet-group', 'meal-type-group', 'ingredients-group'].forEach(id => {
+            document.getElementById(id).style.display = isRecipe ? 'none' : 'block';
+        });
 
         // Set diet-friendly toggle
         document.querySelectorAll('.diet-option').forEach(b => b.classList.remove('active'));
@@ -921,8 +908,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const showIngBtn = document.getElementById('show-ing-btn');
         const addIngBtn = document.getElementById('add-ing-btn');
 
+        // Clear inputs left by a cancelled edit so they are not saved to this meal
+        ingContainer.innerHTML = '';
+        ingContainer.classList.add('hidden');
+        addIngBtn.classList.add('hidden');
+        showIngBtn.classList.remove('hidden');
+
         if (meal.ingredients && meal.ingredients.length > 0) {
-            ingContainer.innerHTML = '';
             ingContainer.classList.remove('hidden');
             addIngBtn.classList.remove('hidden');
             showIngBtn.classList.add('hidden');
@@ -952,28 +944,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Change submit to update
         const submitBtn = document.getElementById('submit-add');
         submitBtn.textContent = 'Update';
-        submitBtn.onclick = () => updateMeal(meal.id, meal.isDietFriendly);
-
-        modal.classList.remove('hidden');
-    }
-
-    function editRecipe(recipe) {
-        const modal = document.getElementById('add-modal');
-        document.getElementById('add-modal-title').textContent = 'Edit Recipe';
-        document.getElementById('add-name').value = recipe.title;
-        document.getElementById('add-desc').value = recipe.desc || '';
-        document.getElementById('add-content').value = recipe.content || '';
-
-        // Set to recipe mode
-        document.querySelectorAll('.diet-option').forEach(b => b.classList.remove('active'));
-        document.querySelector('.diet-option[data-value="yes"]').classList.add('active');
-        document.getElementById('meal-type-group').style.display = 'none';
-        document.getElementById('recipe-content-group').style.display = 'block';
-        document.getElementById('ingredients-group').style.display = 'block';
-
-        const submitBtn = document.getElementById('submit-add');
-        submitBtn.textContent = 'Update';
-        submitBtn.onclick = () => updateRecipe(recipe.id);
+        submitBtn.onclick = () => isRecipe ? updateRecipe(meal.id) : updateMeal(meal.id, meal.isDietFriendly);
 
         modal.classList.remove('hidden');
     }
@@ -1020,7 +991,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!rawName) return alert('Name is required');
         const name = sanitize(rawName);
         const desc = sanitize(document.getElementById('add-desc').value.trim());
-        const content = sanitize(document.getElementById('add-content').value.trim());
 
         const recipes = getStore(STORE.customRecipes);
         const index = recipes.findIndex(r => r.id === oldId);
@@ -1028,7 +998,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (index !== -1) {
             recipes[index].title = name;
             recipes[index].desc = desc;
-            recipes[index].content = content;
             setStore(STORE.customRecipes, recipes);
         }
 
@@ -1058,27 +1027,6 @@ document.addEventListener('DOMContentLoaded', () => {
         initToday(); // Refresh Today tab to remove deleted meal
         initWeekly();
         alert('✅ Meal deleted successfully!');
-    }
-
-    function deleteRecipe(id, isDietFriendly) {
-        if (!confirm('Are you sure you want to delete this recipe?')) return;
-
-        const recipes = getStore(STORE.customRecipes);
-        const filtered = recipes.filter(r => r.id !== id);
-        setStore(STORE.customRecipes, filtered);
-
-        // If diet-friendly, also delete from meals
-        if (isDietFriendly) {
-            const meals = getStore(STORE.customMeals);
-            setStore(STORE.customMeals, meals.filter(m => mealGroupId(m.id) !== id));
-            initPrepare();
-        }
-
-        initManage();
-        initRecipes();
-        initToday(); //  Refresh Today tab
-        initWeekly();
-        alert('✅ Recipe deleted successfully!');
     }
 
     // ---------- IMPORT/EXPORT DATA ----------

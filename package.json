@@ -1,8 +1,16 @@
 {
-    "version": "1.6.7",
+    "version": "1.6.8",
     "name": "Nourish Daily",
     "description": "Smart meal planning and nutrition tracking PWA with Ayurvedic principles",
     "changelog": {
+        "1.6.8": {
+            "type": "patch",
+            "fixes": [
+                "Editing an imported recipe now saves its name and description (the edit looked in the meals list, saved nothing and still reported success)",
+                "Editing a meal no longer picks up ingredients left in the form by a cancelled edit"
+            ],
+            "date": "2026-12-31"
+        },
         "1.6.7": {
             "type": "patch",
             "fixes": [
