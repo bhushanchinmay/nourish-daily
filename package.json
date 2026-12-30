@@ -130,7 +130,7 @@
         "1.4.2": {
             "type": "minor",
             "features": [
-                "Comprehensive test suite with 85%+ coverage",
+                "Browser-based test page",
                 "Unit tests and integration tests",
                 "Content Security Policy for security",
                 "XSS sanitization function"

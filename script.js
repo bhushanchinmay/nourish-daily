@@ -819,7 +819,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function setStore(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 
     // ---------- MANAGE TAB ----------
-    // ---------- MANAGE TAB ----------
     function initManage() {
         const mealsContainer = document.getElementById('manage-meals-list');
         mealsContainer.innerHTML = '';
