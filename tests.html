@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nourish Daily - Test Suite v1.4.4</title>
+    <title>Nourish Daily - Test Suite</title>
     <style>
         * {
             box-sizing: border-box;
@@ -115,7 +115,7 @@
 
 <body>
     <h1>🧪 Nourish Daily Test Suite</h1>
-    <p style="opacity: 0.7; margin-bottom: 20px;">Comprehensive integration tests for v1.4.2</p>
+    <p style="opacity: 0.7; margin-bottom: 20px;">Browser checks of the data, configuration and helper logic</p>
 
     <button onclick="runAllTests()">▶️ Run All Tests</button>
     <button onclick="runUnitTests()">🔬 Unit Tests</button>
@@ -126,7 +126,7 @@
     <div id="results"></div>
 
     <div class="coverage" id="coverage-section" style="display: none;">
-        <h2>📊 Code Coverage</h2>
+        <h2>📊 Check List</h2>
         <div id="coverage-details"></div>
     </div>
 
@@ -577,12 +577,12 @@
 
             section.style.display = 'block';
             details.innerHTML = `
-                <p><strong>Functions Tested:</strong> ${covered}/${functions.length}</p>
+                <p><strong>Listed checks run:</strong> ${covered}/${functions.length}</p>
                 <div class="coverage-bar">
                     <div class="coverage-fill" style="width: ${percentage}%"></div>
                 </div>
-                <p style="margin-top: 8px; font-size: 1.2em;"><strong>${percentage}%</strong> code coverage</p>
-                <pre>Covered: ${Array.from(coverageTracker).join(', ')}</pre>
+                <p style="margin-top: 8px; font-size: 1.2em;">From a hand-written list of checks. This is not code coverage.</p>
+                <pre>Run: ${Array.from(coverageTracker).join(', ')}</pre>
             `;
         }
 
