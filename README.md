@@ -4,7 +4,7 @@
 
 A Progressive Web App for managing daily meals and recipes, with time-based highlighting, customization and offline support.
 
-![Version](https://img.shields.io/badge/version-1.6.8-green)
+![Version](https://img.shields.io/badge/version-1.6.9-green)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **Live demo**: [bhushanchinmay.github.io/nourish-daily](https://bhushanchinmay.github.io/nourish-daily/)
@@ -102,6 +102,10 @@ The page loads `data.js`, `env.config.js` and `config.js`. It does not load `scr
 ---
 
 ## Changelog
+
+### v1.6.9 (2027-01-02) - Offline Fixes
+- Updating shortly after a release no longer keeps files from the previous version
+- Links with extra text after the address (such as `?source=x`) now open offline
 
 ### v1.6.8 (2026-12-31) - Edit Fixes
 - Editing an imported recipe now saves its name and description. It used to report success without saving

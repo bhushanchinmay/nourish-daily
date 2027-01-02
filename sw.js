@@ -4,7 +4,7 @@
 // CONFIG NOTE: These values are hardcoded because service workers
 // run in a separate context and cannot import from config.js.
 // Keep in sync with: package.json version, env.config.js basePath
-const CACHE_VERSION = 'v1.6.8';
+const CACHE_VERSION = 'v1.6.9';
 const CACHE_NAME = `nourish-daily-${CACHE_VERSION}`;
 const BASE_PATH = '/nourish-daily/';
 
@@ -26,7 +26,8 @@ self.addEventListener('install', event => {
         caches.open(CACHE_NAME)
             .then(cache => {
                 console.log('[SW] Caching files...');
-                return cache.addAll(urlsToCache);
+                // 'reload' skips the browser's HTTP cache, which can still hold the previous release
+                return cache.addAll(urlsToCache.map(url => new Request(url, { cache: 'reload' })));
             })
     );
     // Skip waiting - activate immediately
@@ -47,7 +48,7 @@ self.addEventListener('fetch', event => {
                     caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
                     return response;
                 })
-                .catch(() => caches.match(event.request))
+                .catch(() => caches.match(event.request, { ignoreSearch: true }))
         );
         return;
     }

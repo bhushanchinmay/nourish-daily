@@ -1,8 +1,16 @@
 {
-    "version": "1.6.8",
+    "version": "1.6.9",
     "name": "Nourish Daily",
     "description": "Smart meal planning and nutrition tracking PWA with Ayurvedic principles",
     "changelog": {
+        "1.6.9": {
+            "type": "patch",
+            "fixes": [
+                "Service worker install bypasses the HTTP cache, so a new version can no longer save files from the previous release",
+                "Offline page lookup ignores the query string, so links such as ?source=x open offline"
+            ],
+            "date": "2027-01-02"
+        },
         "1.6.8": {
             "type": "patch",
             "fixes": [
