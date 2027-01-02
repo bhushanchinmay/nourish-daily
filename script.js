@@ -428,46 +428,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     }
 
-    function createRecipeCard(recipe, isCustom = false) {
-        const card = document.createElement('div');
-        card.className = 'recipe-card';
-        // Remove style.css purple border override, handle in css if needed or keep subtle
-
-        let headerHtml = `<h3>${recipe.title}</h3>`;
-        if (isCustom) {
-            headerHtml = `
-                <div class="recipe-header">
-                    <h3>${recipe.title}</h3>
-                    <button class="delete-btn" title="Delete Recipe">✕</button>
-                </div>
-            `;
-        }
-
-        card.innerHTML = `
-            ${headerHtml}
-            <p class="desc">${recipe.desc || ''}</p>
-            <div class="content">${recipe.content || ''}</div>
-        `;
-
-        if (isCustom) {
-            card.querySelector('.delete-btn').onclick = (e) => {
-                e.stopPropagation();
-                if (confirm(`Delete recipe "${recipe.title}"?`)) {
-                    deleteCustomRecipe(recipe.id);
-                }
-            };
-        }
-
-        return card;
-    }
-
-    function deleteCustomRecipe(id) {
-        let recipes = getStore(STORE.customRecipes);
-        recipes = recipes.filter(r => r.id !== id);
-        setStore(STORE.customRecipes, recipes);
-        initRecipes();
-    }
-
     // ---------- TAB NAVIGATION ----------
     function setupTabs() {
         document.querySelectorAll('.nav-btn[data-tab]').forEach(btn => {
